@@ -276,7 +276,7 @@ class VivadoSession:
                 if self._wait_response(self._pending, timeout) is None:
                     raise SessionTimeout(
                         f"Session {self.name!r} is still running an earlier command that timed out. "
-                        "Wait and retry, or stop the session."
+                        "Wait and retry, or stop the session.\nLast log lines:\n" + self.tail(15)
                     )
                 self._pending = None
             remaining = max(1.0, timeout - (time.monotonic() - started))
@@ -301,7 +301,8 @@ class VivadoSession:
             return ""
         with open(self.log, "rb") as f:
             f.seek(offset)
-            return f.read().decode("utf-8", errors="replace")
+            # Vivado on Windows writes CRLF line endings.
+            return f.read().decode("utf-8", errors="replace").replace("\r\n", "\n")
 
     def _output(self, offset: int, request_id: str) -> str:
         begin, end = f"@@VIVADO_MCP_BEGIN {request_id}", f"@@VIVADO_MCP_END {request_id}"

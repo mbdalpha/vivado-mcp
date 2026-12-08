@@ -208,7 +208,7 @@ def test_run_project_bitstream(call, manager, tmp_path, monkeypatch):
     assert f"Bitstream: {runs / 'impl_1' / 'top.bit'}" in out
     calls = manager.sessions["default"].run("fake_calls").result
     assert "launch_runs impl_1 -jobs 2 -to_step write_bitstream" in calls
-    assert "reset_run impl_1" in calls and f"open_project {xpr}" in calls
+    assert "reset_run impl_1" in calls and f"open_project {xpr.as_posix()}" in calls
 
 
 @needs_tclsh
