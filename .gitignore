@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Vivado droppings if a test runs in the tree
+.Xil/
+xsim.dir/
+*.jou
+*.log
+!tests/fixtures/logs/*.log
+*.str
+*.wdb
+webtalk*

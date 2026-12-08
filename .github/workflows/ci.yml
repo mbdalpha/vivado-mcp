@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tclsh (the fake Vivado runs the real session protocol in it)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tcl
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -v --cov=vivado_mcp --cov-report=term-missing
+
+  build:
+    name: Build and smoke-test the package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv build
+      - name: Run the built wheel in a clean environment
+        run: |
+          wheel="$(ls dist/*.whl)"
+          uvx --from "$wheel" vivado-mcp --version
+          uvx --from "$wheel" vivado-mcp --help
+          # No Vivado on the runner: doctor must say so and exit 1.
+          if uvx --from "$wheel" vivado-mcp doctor; then exit 1; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/

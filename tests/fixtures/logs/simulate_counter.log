@@ -1,0 +1,15 @@
+source xsim.dir/counter_tb_snap/xsim_script.tcl
+Time resolution is 1 ps
+source run.tcl
+## open_vcd {/work/counter_tb.vcd}
+## catch {log_vcd [get_objects -r /*]}
+WARNING: HDL object /counter_tb/PERIOD is of a type not supported for VCD or has zero size.
+WARNING: HDL object /counter_tb/dut/WIDTH is of a type not supported for VCD or has zero size.
+## catch {log_wave -r /}
+## run 105.000000 ns
+## puts "VIVADO_MCP_SIM_END [current_time]"
+VIVADO_MCP_SIM_END 105 ns
+## close_vcd
+## quit
+INFO: xsimkernel Simulation Memory Usage: 310252 KB (Peak: 359584 KB), Simulation CPU Usage: 1370 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 21:27:00 2026...

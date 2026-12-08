@@ -1,0 +1,62 @@
+[project]
+name = "vivado-mcp"
+version = "0.1.0"
+description = "MCP server that lets AI agents drive AMD/Xilinx Vivado: simulation, synthesis, implementation, reports, schematics, waveforms and raw Tcl"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "vivado", "xilinx", "amd", "fpga", "vhdl", "verilog", "xsim"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+authors = [
+    { name = "mbdalpha", email = "166437418+mbdalpha@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.3.0,<3",
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "pypdfium2>=4.30",
+]
+
+[project.scripts]
+vivado-mcp = "vivado_mcp:main"
+
+[project.urls]
+Repository = "https://github.com/mbdalpha/vivado-mcp"
+Issues = "https://github.com/mbdalpha/vivado-mcp/issues"
+
+[build-system]
+requires = ["uv_build>=0.12.11,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = [
+    "live: runs the real Vivado (set VIVADO_MCP_LIVE=1)",
+    "gui: needs the Vivado GUI on Xvfb (set VIVADO_MCP_LIVE=gui)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["SIM105"]

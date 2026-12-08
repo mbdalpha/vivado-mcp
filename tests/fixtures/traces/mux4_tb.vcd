@@ -1,0 +1,51 @@
+$date
+   Tue Dec  8 21:26:51 2026
+$end
+
+$version
+  2026.1
+$end
+
+$timescale
+  1ps
+$end
+
+$scope module mux4_tb $end
+$var wire 4 ! d_tb $end
+$var wire 2 " sel_tb $end
+$var wire 1 # y_tb $end
+$scope module uut $end
+$var wire 4 ! d $end
+$var wire 2 " sel $end
+$var wire 1 # y $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+
+#0
+$dumpvars
+b1010 !
+b0 "
+x#
+$end
+
+#3000
+0#
+
+#20000
+b1 "
+
+#23000
+1#
+
+#40000
+b10 "
+
+#43000
+0#
+
+#60000
+b11 "
+
+#63000
+1#

@@ -1,0 +1,46 @@
+$date
+   Tue Dec  8 21:27:09 2026
+$end
+
+$version
+  2026.1
+$end
+
+$timescale
+  1ps
+$end
+
+$scope module adder_tb $end
+$var reg 8 ! a [7:0] $end
+$var reg 8 " b [7:0] $end
+$var wire 9 # sum [8:0] $end
+$scope module dut $end
+$var wire 8 $ a [7:0] $end
+$var wire 8 % b [7:0] $end
+$var wire 9 # sum [8:0] $end
+$var parameter 32 & WIDTH [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+
+#0
+$dumpvars
+b11 !
+b100 "
+bx #
+b11 $
+b100 %
+b1000 &
+$end
+
+#2000
+b111 #
+
+#10000
+b11001000 !
+b1100100 "
+b11001000 $
+b1100100 %
+
+#12000
+b100101100 #

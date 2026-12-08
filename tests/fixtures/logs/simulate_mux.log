@@ -1,0 +1,15 @@
+source xsim.dir/mux4_tb_snap/xsim_script.tcl
+Time resolution is 1 ps
+source run.tcl
+## open_vcd {/work/mux4_tb.vcd}
+## catch {log_vcd [get_objects -r /*]}
+## catch {log_wave -r /}
+## run 80.000000 ns
+Note: mux4 test finished
+Time: 80 ns  Iteration: 0  Process: /mux4_tb/stimulus  File: /src/mux/mux4_tb.vhd
+## puts "VIVADO_MCP_SIM_END [current_time]"
+VIVADO_MCP_SIM_END 80 ns
+## close_vcd
+## quit
+INFO: xsimkernel Simulation Memory Usage: 302040 KB (Peak: 359572 KB), Simulation CPU Usage: 1380 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 21:26:51 2026...

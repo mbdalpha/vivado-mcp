@@ -1,0 +1,6 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/src/broken/bad.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'bad'
+ERROR: [VRFC 10-2989] 'undeclared_signal' is not declared [/src/broken/bad.vhd:10]
+ERROR: [VRFC 10-2123] 0 definitions of operator "and" match here [/src/broken/bad.vhd:10]
+ERROR: [VRFC 10-9458] unit 'rtl' is ignored due to previous errors [/src/broken/bad.vhd:8]
+INFO: [VRFC 10-8704] VHDL file '/src/broken/bad.vhd' is ignored due to errors

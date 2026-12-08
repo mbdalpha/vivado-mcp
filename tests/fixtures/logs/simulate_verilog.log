@@ -1,0 +1,16 @@
+source xsim.dir/adder_tb_snap/xsim_script.tcl
+Time resolution is 1 ps
+source run.tcl
+## open_vcd {/work/adder_tb.vcd}
+## catch {log_vcd [get_objects -r /*]}
+## catch {log_wave -r /}
+## run -all
+3 + 4 = 7
+200 + 100 = 300
+$finish called at time : 20 ns : File "/src/verilog/adder_tb.v" Line 14
+## puts "VIVADO_MCP_SIM_END [current_time]"
+VIVADO_MCP_SIM_END 20 ns
+## close_vcd
+## quit
+INFO: xsimkernel Simulation Memory Usage: 302036 KB (Peak: 359568 KB), Simulation CPU Usage: 1380 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  8 21:27:09 2026...
