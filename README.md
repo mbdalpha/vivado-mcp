@@ -12,8 +12,6 @@ The agent can:
 - export Vivado's own RTL schematic as a PDF with a PNG preview, and screenshot Vivado's waveform viewer zoomed to a window,
 - run any Vivado Tcl in a session that keeps its state between calls.
 
-It grew out of `auto_vivado`, a set of scripts that generated lab deliverables (schematics, waveform captures, timing evidence) from VHDL. The persistent Tcl session, the hidden GUI on Xvfb, the HDL discovery and the timing analysis all come from there.
-
 ## Requirements
 
 - Vivado, any recent version (tested with 2026.1). The free Standard edition is enough. The server finds it on `PATH`, through `XILINX_VIVADO`, the NixOS `vivado-shell` wrapper, or common install folders (`/tools/Xilinx`, `/opt/Xilinx`, `~/opt/Xilinx`, `C:\Xilinx`, `C:\AMDDesignTools`). Set `VIVADO_MCP_VIVADO` to the install folder if it picks the wrong one.
@@ -24,7 +22,7 @@ Each Vivado session uses 1 to 3 GB of RAM. Stop sessions you no longer need (`st
 
 ## Install
 
-The repository is private for now, so install from a clone or through git with your GitHub credentials:
+Install with uv, or from a clone:
 
 ```sh
 uv tool install git+https://github.com/mbdalpha/vivado-mcp   # puts vivado-mcp on PATH
